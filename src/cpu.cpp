@@ -7,16 +7,18 @@ CpuTimes parseCpuTimes (std::istream& in) {
     return c;
 }
 
+unsigned long long totalTime(const CpuTimes& t) {
+    return t.user + t.nice + t.system + t.idle + t.iowait + t.irq + t.softirq + t.steal;
+}
+
+unsigned long long idleTime(const CpuTimes& t) {
+    return t.idle + t.iowait;
+}
+
 double cpuUsage(const CpuTimes& prev, const CpuTimes& curr) {
-    double total_prev = prev.user + prev.nice + prev.system + prev.idle + prev.iowait + prev.irq + prev.softirq + prev.steal;
-    double total_curr = curr.user + curr.nice + curr.system + curr.idle + curr.iowait + curr.irq + curr.softirq + curr.steal;
-
-    double used_prev = prev.user + prev.nice + prev.system + prev.irq + prev.softirq + prev.steal;
-    double used_curr = curr.user + curr.nice + curr.system + curr.irq + curr.softirq + curr.steal;
-
-    double total_dif = total_curr - total_prev;
+    double total_dif = totalTime(curr) - totalTime(prev);
     if (total_dif == 0) return 0.0;
-    double total_used = used_curr - used_prev;
+    double total_used = total_dif - (idleTime(curr) - idleTime(prev));
 
     return total_used / total_dif * 100;
 }
