@@ -15,7 +15,8 @@ double cpuUsage(const CpuTimes& prev, const CpuTimes& curr) {
     double used_curr = curr.user + curr.nice + curr.system + curr.irq + curr.softirq + curr.steal;
 
     double total_dif = total_curr - total_prev;
+    if (total_dif == 0) return 0.0;
     double total_used = used_curr - used_prev;
 
-    return static_cast<double>(total_used) / total_dif * 100;
+    return total_used / total_dif * 100;
 }
