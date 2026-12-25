@@ -1,6 +1,11 @@
 #include <iostream>
+#include <fstream>
+
+#include "cpu.h"
 
 int main() {
-    std::cout << "Linux System Monitor" << std::endl;
+    std::ifstream in("/proc/stat");
+    CpuTimes c = parseCpuTimes(in);
+    std::cout << c.user << " " << c.idle << std::endl; 
     return 0;
 }
