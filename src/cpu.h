@@ -14,3 +14,5 @@ struct CpuTimes{
 };
 
 CpuTimes parseCpuTimes(std::istream& in);
+
+double cpuUsage(const CpuTimes& prev, const CpuTimes& curr);
