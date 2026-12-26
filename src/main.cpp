@@ -7,28 +7,36 @@
 #include "memory.h"
 
 int main() {
-    // CPU usage
-    // std::ifstream in1("/proc/stat");
-    // CpuTimes prev = parseCpuTimes(in1);
-    // std::this_thread::sleep_for(std::chrono::seconds(1));
-    // std::ifstream in2("/proc/stat");
-    // CpuTimes curr = parseCpuTimes(in2);
+    const char* const STAT_PATH = "/proc/stat";
+    const char* const MEMINFO_PATH = "/proc/meminfo";
+
+    std::ifstream in_first(STAT_PATH);
+    CpuTimes prev = parseCpuTimes(in_first);
     
-    // std::cout << cpuUsage(prev, curr) << "%" << std::endl;
+    while(true) {
+        std::this_thread::sleep_for(std::chrono::seconds(1));
 
-    // Memory usage 
-    std::ifstream in("/proc/meminfo");
-    MemInfo m = parseMemInfo(in);
-    if(m.total == 0) {
-        std::cerr << "meminfo can't be read" << std::endl;
-        return 1;
+        std::ifstream in_cpu(STAT_PATH);
+        CpuTimes curr = parseCpuTimes(in_cpu);
+        
+        std::ifstream in_memory(MEMINFO_PATH);
+        MemInfo m = parseMemInfo(in_memory);
+        if(m.total == 0) {
+            std::cerr << "meminfo can't be read" << std::endl;
+            return 1;
+        }
+
+        unsigned long long used = m.total - m.available;
+
+        std::cout << "\033[2J\033[H";
+
+        std::cout << "CPU usage: " << cpuUsage(prev, curr) << "%" << std::endl;
+        std::cout << "Memory used: " << used << " kB" << std::endl;
+        std::cout << "Memory total: " << m.total << " kB" << std::endl;
+        std::cout << "Memory usage: " << 100.0 * used / m.total << "%" << std::endl;
+
+        prev = curr;
     }
-
-    unsigned long long used = m.total - m.available;
-
-    std::cout << "Memory used: " << used << " kB" << std::endl;
-    std::cout << "Memory total: " << m.total << " kB" << std::endl;
-    std::cout << "Memory usage: " << 100.0 * used / m.total << "%" << std::endl; 
 
     return 0;
 }
