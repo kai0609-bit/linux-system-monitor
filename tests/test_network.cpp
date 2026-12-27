@@ -23,7 +23,7 @@ TEST(BytesPerSecondTest, ReturnsDifferenceDividedByDuration) {
     unsigned long long curr = 5000;
     double seconds = 2.0;
 
-    EXPECT_EQ(bytesPerSecond(prev, curr, seconds), 2000);
+    EXPECT_DOUBLE_EQ(bytesPerSecond(prev, curr, seconds), 2000);
 }
 
 TEST(BytesPerSecondTest, ReturnsZeroWhenCounterDecreases) {
@@ -31,5 +31,5 @@ TEST(BytesPerSecondTest, ReturnsZeroWhenCounterDecreases) {
     unsigned long long curr = 1000;
     double seconds = 2.0;
 
-    EXPECT_EQ(bytesPerSecond(prev, curr, seconds), 0);
+    EXPECT_DOUBLER_EQ(bytesPerSecond(prev, curr, seconds), 0);
 }
