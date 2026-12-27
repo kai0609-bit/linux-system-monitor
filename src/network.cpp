@@ -28,3 +28,9 @@ std::vector<NetDev> parseNetDev(std::istream& in) {
     }
     return devices;
 }
+
+double bytesPerSecond(unsigned long long prev, unsigned long long curr, double seconds) {
+    if (curr < prev || seconds <= 0.0) return 0;
+
+    return (curr - prev) / seconds;
+}

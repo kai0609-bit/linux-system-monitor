@@ -11,3 +11,5 @@ struct NetDev {
 };
 
 std::vector<NetDev> parseNetDev(std::istream& in);
+
+double bytesPerSecond(unsigned long long prev, unsigned long long curr, double seconds);
