@@ -1,5 +1,7 @@
 #include "memory.h"
 
+#include <sstream>
+
 MemInfo parseMemInfo(std::istream& in) {
     MemInfo m{};
     std::string line;

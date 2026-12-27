@@ -1,5 +1,7 @@
 #include "network.h"
 
+#include <sstream>
+
 std::vector<NetDev> parseNetDev(std::istream& in) {
     std::vector<NetDev> devices;
     std::string line;

@@ -1,11 +1,11 @@
+#include "cpu.h"
+#include "memory.h"
+#include "network.h"
+
 #include <iostream>
 #include <fstream>
 #include <chrono>
 #include <thread>
-
-#include "cpu.h"
-#include "memory.h"
-#include "network.h"
 
 int main() {
     // const char* const STAT_PATH = "/proc/stat";
@@ -41,6 +41,10 @@ int main() {
 
     const char* const NetDev_Path = "/proc/net/dev";
     std::ifstream in(NetDev_Path);
+    if (!in) {
+        std::cerr << "File can't be opend" << std::endl;
+        return 1; 
+    }
 
     std::vector<NetDev> devices = parseNetDev(in);
 
