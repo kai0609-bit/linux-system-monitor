@@ -8,5 +8,6 @@ add_executable(sysmon
     src/main.cpp
     src/cpu.cpp
     src/memory.cpp
+    src/network.cpp
 )
 
