@@ -6,6 +6,7 @@
 #include <fstream>
 #include <chrono>
 #include <thread>
+#include <iomanip>
 
 int main() {
     const char* const STAT_PATH = "/proc/stat";
@@ -56,6 +57,7 @@ int main() {
         double seconds = std::chrono::duration<double>(end - start).count();
 
         std::cout << "\033[2J\033[H";
+        std::cout << std::fixed << std::setprecision(1);
 
         std::cout << "CPU usage: " << cpuUsage(prev, curr) << "%" << std::endl;
         std::cout << "Memory used: " << used << " kB" << std::endl;
