@@ -11,6 +11,7 @@ Linux, CMake 3.16 or later, and a C++17 compiler are required.
 ```bash
 cmake -S . -B build
 cmake --build build
+ctest --test-dir build --output-on-failure
 ./build/sysmon
 ```
 
