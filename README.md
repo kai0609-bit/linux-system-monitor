@@ -21,6 +21,6 @@ ctest --test-dir build --output-on-failure
 
 ## Verification
 
-Network receive speed was tested by downloading a file with `curl` under a bandwidth limit. The output was compared with `ifstat`, and both tools reported comparable receive speeds. With the download limited to 1 MiB/s, both `sysmon` and `ifstat` reported about 1.1 MB/s. The extra is likely due to protocol headers.
+Network receive speed was tested by downloading a file with `curl` under a bandwidth limit. The output was compared with `ifstat`. With the download limited to 1 MiB/s, both `sysmon` and `ifstat` reported about 1.1 MB/s. The extra is likely due to protocol headers.
 
 ![Network activity test](docs/internet_test.png)
