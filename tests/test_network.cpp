@@ -3,7 +3,7 @@
 #include <gtest/gtest.h>
 #include <sstream>
 
-TEST(parseNetDevTest, ExcludesLoopback) {
+TEST(ParseNetDevTest, ExcludesLoopback) {
     std::istringstream in(
         "header1\n"
         "header2\n"

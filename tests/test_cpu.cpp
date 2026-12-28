@@ -3,7 +3,7 @@
 #include <gtest/gtest.h>
 #include <sstream>
 
-TEST(parseCpuTimesTest, ReadsEachColumn) {
+TEST(ParseCpuTimesTest, ReadsEachColumn) {
     std::istringstream in("cpu  100 200 300 400 500 600 700 800 0 0\n");
 
     CpuTimes c = parseCpuTimes(in);
