@@ -17,7 +17,7 @@ FetchContent_Declare(googletest
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(sysmon_tests tests/test_network.cpp)
+add_executable(sysmon_tests tests/test_network.cpp tests/test_cpu.cpp tests/test_memory.cpp)
 target_link_libraries(sysmon_tests PRIVATE monitor_core GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(sysmon_tests)

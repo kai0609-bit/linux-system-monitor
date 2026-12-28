@@ -31,5 +31,5 @@ TEST(BytesPerSecondTest, ReturnsZeroWhenCounterDecreases) {
     unsigned long long curr = 1000;
     double seconds = 2.0;
 
-    EXPECT_DOUBLER_EQ(bytesPerSecond(prev, curr, seconds), 0);
+    EXPECT_DOUBLE_EQ(bytesPerSecond(prev, curr, seconds), 0);
 }
